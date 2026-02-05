@@ -1,0 +1,566 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+:root {
+  /* Core Monochrome Base */
+  --bg-body:          #fafafa;
+  --bg-card:          #ffffff;
+  --text-primary:     #000000;
+  --text-secondary:   #1a1a1a;
+  --text-muted:       #666666;
+  --border-color:     #e8e8e8;
+  --border-strong:    #cccccc;
+  --shadow-md:        0 10px 30px rgba(0,0,0,0.07);
+  --shadow-lg:        0 20px 50px rgba(0,0,0,0.12);
+  --radius:           16px;
+  --transition:       all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Interaction & Primary */
+  --color-primary:    #000000;     /* Black for buttons, active states */
+  --color-hover:      #111111;
+
+  /* Success & Danger — Elegant, not loud */
+  --color-success:    #0d8038;     /* Deep forest green — calm & premium */
+  --color-danger:     #c41e3a;     /* Rich classic red — strong but not neon */
+
+  /* Softer variants (for backgrounds, borders, etc.) */
+  --success-light:    #e8f5e9;
+  --success-border:   #81c784;
+  --danger-light:     #ffebee;
+  --danger-border:    #e57373;
+
+  /* Modal Specific */
+  --modal-bg:         #ffffff;
+  --modal-text:       #000000;
+  --modal-backdrop:   rgba(0,0,0,0.55);
+  --tab-bg:           #f0f0f0;
+  --tab-active-bg:    #000000;
+  --tab-active-text:  #ffffff;
+  --input-bg:         #ffffff;
+  --input-border:     #dddddd;
+}
+
+body {
+    font-optical-sizing: auto;
+    font-style: normal;
+    
+    background-color: var(--bg-body);
+}
+
+
+.container {
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+}
+
+nav > h1 {
+    font-size: 24px;
+    letter-spacing: -0.0025em;
+    font-weight: 800;
+}
+
+nav > button {
+    padding: 16px;
+    font-size: 16px;
+    border: none;
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+.amount_container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media  screen and (min-width: 720px) {
+    .amount_container {
+        flex-direction: row;
+    }
+}
+
+
+.card {
+    width: 100%;
+    background-color: var(--bg-card);
+    display: flex;
+    align-items: center;
+    padding: 32px;
+    border-radius: 16px;
+    gap: 16px;
+    box-shadow: var(--shadow-md);
+}
+
+
+.card_details > p {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.card_details > span {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.total_transactions {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+}
+
+.total_transactions > p {
+    margin-top: 32px;
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: -0.025em;
+    margin-left: 16px;
+}
+
+
+.last_transaction_card  {
+    width: 100%;
+    height: 96px;
+    background-color: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    margin: 16px 0;
+}
+
+.transaction_details {
+    width: 100%;
+    padding: 16px;
+}
+
+
+.transaction_details > h4 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.transaction_details > p {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.income {
+    color: var(--color-success);
+}
+
+.expense {
+    color: var(--color-danger);
+}
+
+
+.delete-btn {
+  background: #dc3545;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.delete-btn:hover {
+  background: #c82333;
+}
+
+.chart_area {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 16px;
+}
+
+.chart-container {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    margin: 20px auto;
+    max-width: 1000px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #eef0f7;
+    overflow: hidden;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.chart-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.year-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+#yearFilter {
+    padding: 10px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+#yearFilter:hover {
+    border-color: #a0aec0;
+}
+
+#yearFilter:focus {
+    outline: none;
+    border-color: #4299e1;
+    box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.15);
+}
+
+/* Responsive Canvas Wrapper */
+.chart-wrapper {
+    position: relative;
+    height: 420px;
+    width: 100%;
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 992px) {
+    .chart-container {
+        padding: 20px;
+        border-radius: 14px;
+    }
+    .chart-wrapper { height: 380px; }
+}
+
+@media (max-width: 768px) {
+    .chart-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .chart-title {
+        font-size: 1.4rem;
+    }
+    .chart-wrapper {
+        height: 340px;
+    }
+}
+
+
+/* Beautiful & Responsive Chart Styling */
+
+@media (max-width: 480px) {
+    .chart-container {
+        padding: 16px;
+        margin: 15px 8px;
+        border-radius: 12px;
+    }
+    .chart-wrapper {
+        height: 300px;
+    }
+    #yearFilter {
+        width: 100%;
+        text-align: center;
+    }
+    .year-filter {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+.filter-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-group select {
+    padding: 10px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+    font-size: 0.95rem;
+    cursor: pointer;
+    min-width: 130px;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: #4299e1;
+    box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.15);
+}
+
+
+
+
+/* ==================== CHARTS GRID - RESPONSIVE LAYOUT ==================== */
+.charts_grid {
+    display: grid;
+    /* gap: 24px;                    Consistent spacing between sections */
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* Mobile-first: Stack everything vertically */
+.charts_grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "bar"
+        "pie"
+        "list";
+}
+
+.bar-chart-section      { grid-area: bar; }
+.pie-chart-section      { grid-area: pie; }
+.transaction-list-section { grid-area: list; }
+
+/* Tablet & Desktop: List on left, Charts on right */
+@media (min-width: 768px) {
+    .charts_grid {
+        /* grid-template-columns: 520px 1fr;   List fixed width, charts take rest */
+        grid-template-areas:
+            "list bar"
+            "list pie";
+        gap: 32px;
+        align-items: start;
+    }
+
+    /* Sticky transaction list on the side (feels premium) */
+    .transaction-list-section {
+        position: sticky;
+        top: 20px;
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+        padding-right: 8px;
+    }
+
+    /* Optional: Make charts same height for visual balance */
+    .bar-chart-section,
+    .pie-chart-section {
+        min-height: 420px;
+    }
+}
+
+/* Large Desktop - Extra breathing room */
+@media (min-width: 1200px) {
+    .charts_grid {
+        gap: 40px;
+        /* padding: 24px 0; */
+    }
+
+    .transaction-list-section {
+        /* width: 100%; */
+    }
+}
+
+/* Smooth scrollbar for transaction list (optional but beautiful) */
+.transaction-list-section::-webkit-scrollbar {
+    width: 8px;
+}
+
+.transaction-list-section::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.transaction-list-section::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+
+.transaction-list-section::-webkit-scrollbar-thumb:hover {
+    background: rgba(0,0,0,0.35);
+}
+
+
+
+/* ========== MODAL BACKDROP ========== */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal.show{
+    display: flex;
+    animation: fadeIn 0.25s ease-in-out;
+}
+
+/* ========== MODAL BOX ========== */
+.modal-content {
+    width: 95%;
+    max-width: 460px;
+    background: #000;
+    color: white;
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+    animation: slideUp 0.28s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ========== TAB SECTION ========== */
+.transaction-tabs {
+    background: #0d0d0d;
+    padding: 6px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid #222;
+}
+
+.transaction-tabs .tab {
+    flex: 1;
+    padding: 10px 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #ccc;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.transaction-tabs .tab.active {
+    background: #fff;
+    color: #000;
+    font-weight: 600;
+}
+
+.transaction-tabs .tab:hover:not(.active) {
+    background: #1a1a1a;
+}
+
+
+
+@keyframes slideUp {
+    from { transform: translateY(25px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ---------- TITLE ---------- */
+.modal-content h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* ========== FORM LABELS ========== */
+.modal-content label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #ccc;
+}
+
+/* ========== INPUTS & DROPDOWNS ========== */
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 12px 14px;
+    background: #111;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: 0.25s;
+}
+
+.modal-content input:focus,
+.modal-content select:focus {
+    border-color: #4c8bff;
+    background: #141414;
+    box-shadow: 0 0 0 2px rgba(76, 139, 255, 0.35);
+    outline: none;
+}
+
+/* ========== BUTTONS ========== */
+#saveTransaction,
+#closeModal {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    border: none;
+    transition: 0.25s ease;
+}
+
+/* SAVE BUTTON */
+#saveTransaction {
+    background: white;
+    color: black;
+}
+
+#saveTransaction:hover {
+    background: #dcdcdc;
+}
+
+/* CANCEL BUTTON */
+#closeModal {
+    background: #222;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+#closeModal:hover {
+    background: #333;
+}
+
+/* SPACING */
+.modal-content button {
+    margin-top: 6px;
+}
+
+.space-y {
+    margin-top: 8px;
+}
+
+

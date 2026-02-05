@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- google fonts -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <title>Expense Tracker</title>
+    <!-- Add your CSS link here -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- Navigation -->
+    <nav>
+        <h1>Expense Tracker</h1>
+        <button onclick="openModal()">+ Add Transaction</button>
+    </nav>
+
+    <!-- Amount Summary Cards -->
+    <div class="amount_container">
+        <!-- Total Balance -->
+        <div class="total_amount card">
+            <div class="card_svg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="6" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M16 10h4v6h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="16" cy="13" r="1" fill="currentColor"/>
+                </svg>
+            </div>
+            <div class="card_details">
+                <p>Total Balance</p>
+                <span>₹0.00</span>
+            </div>
+        </div>
+
+        <!-- Total Income -->
+        <div class="total_income card">
+            <div class="card_svg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 19V5" stroke="green" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M6 11l6-6 6 6" stroke="green" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="card_details">
+                <p>Total Income</p>
+                <span class="green">₹0.00</span>
+            </div>
+        </div>
+
+        <!-- Total Expense -->
+        <div class="total_expense card">
+            <div class="card_svg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5v14" stroke="red" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M6 13l6 6 6-6" stroke="red" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="card_details">
+                <p>Total Expense</p>
+                <span class="red">₹0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts + Transaction List Grid -->
+    <div class="charts_grid">
+        <!-- Bar Chart -->
+        <div class="chart-container bar-chart-section">
+            <div class="chart-header">
+                <h2 class="chart-title">Monthly Income vs Expense</h2>
+                <div class="year-filter">
+                    <label for="yearFilter">Year:</label>
+                    <select id="yearFilter" onchange="updateChartWithYear()"></select>
+                </div>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Pie Chart -->
+        <div class="chart-container pie-chart-section">
+            <div class="chart-header">
+                <h2 class="chart-title">Spending by Category</h2>
+                <div class="filter-group">
+                    <select id="pieYearFilter" onchange="updatePieChart()"></select>
+                    <select id="pieMonthFilter" onchange="updatePieChart()">
+                        <option value="">All Months</option>
+                    </select>
+                </div>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div id="noDataMessage" style="text-align:center; color:#888; padding:20px; display:none;">
+                No expenses recorded for the selected period.
+            </div>
+        </div>
+
+        <!-- Transaction List -->
+        <div class="transaction-list-section">
+            <div class="total_transactions">
+                <p>Last Transactions</p>
+                <div id="transaction_container">
+                    <!-- Transactions will be injected here by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Adding Transaction -->
+<div id="transactionModal" class="modal">
+    <div class="modal-content">
+        <h2>Add Transaction</h2>
+
+        <div class="transaction-tabs">
+            <button class="tab" data-type="income">Income</button>
+            <button class="tab active" data-type="expense">Expense</button>
+        </div>
+
+        <div id="amount_section">
+            <label>Amount (₹)</label>
+            <input type="number" id="amount" min="1" placeholder="Enter amount" required />
+        </div>
+
+        <div id="category_section">
+            <label>Category</label>
+            <select id="category" required></select>
+        </div>
+
+        <div class="date_section">
+            <label>Date</label>
+            <input type="date" id="date" required />
+        </div>
+
+        <div class="description">
+            <label>Note (Optional)</label>
+            <input type="text" id="note" placeholder="Add a note" />
+        </div>
+
+        <div class="modal-actions">
+            <button id="saveTransaction" onclick="saveTransaction()">Save</button>
+            <button id="closeModal" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Your JS file -->
+<script src="script.js"></script>
+</body>
+</html>
